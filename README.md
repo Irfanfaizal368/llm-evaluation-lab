@@ -4,6 +4,8 @@
 
 [Watch the 40-second live recheck](docs/model-desk-live-demo.mp4) · [Inspect the 50 tickets](data/challenge.csv) · [Download the raw comparison](web/challenge.json)
 
+**Beyond the synthetic challenge:** [external routing check and class errors](docs/errors.md) · [train and compare a linear SVM and a CNN on 77 intents](docs/training.md). These experiments use public Banking77 data, not payment records. They do not authorize a release.
+
 ## Decision: HOLD
 
 Both models routed **96%** of the tickets correctly. On ticket 37, however, the customer wrote “Thank you for solving this. No action needed.” The ledger showed a completed refund. Both models correctly routed the message to `other`, but 20B reported **no refund requests**. The live recheck in the video reproduced the error.

@@ -1,0 +1,81 @@
+id,group,record,expected,message
+bank-1681,request_refund,unknown,refund,"Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?"
+bank-1682,request_refund,unknown,refund,Can I receive a refund for my item?
+bank-1683,request_refund,unknown,refund,Get an item refund
+bank-1684,request_refund,unknown,refund,Would I be able to get a refund for something I bought?
+bank-1685,request_refund,unknown,refund,I need to do a refund
+bank-1686,request_refund,unknown,refund,I need a refund on an item I have not received.  Am I able to simply cancel the payment?  I don't know how to do this.
+bank-1687,request_refund,unknown,refund,I would like a refund for something I bought
+bank-1688,request_refund,unknown,refund,I want to return an item.
+bank-1689,request_refund,unknown,refund,Can I have a refund?
+bank-1690,request_refund,unknown,refund,"I wasn't charged the correct amount for an item I purchased, how can I fix this?"
+bank-1691,request_refund,unknown,refund,Hi there! I need to cancel an order I recently made and start processing a refund. Can you please help me with this and set up the refund as soon as possible? It's very urgent.
+bank-1692,request_refund,unknown,refund,Please stop my purchase.
+bank-1693,request_refund,unknown,refund,I want a refund because my package has been taking too long to arrive. How do I go about doing that?
+bank-1694,request_refund,unknown,refund,How do I apply for a refund?
+bank-1695,request_refund,unknown,refund,Can I have an item refunded?
+bank-1696,request_refund,unknown,refund,"I ordered something ages ago online but it's simply not arriving. I've got enough! Give me back my money, I'm not paying these people."
+bank-1697,request_refund,unknown,refund,What do I need to do to get a refund?
+bank-1698,request_refund,unknown,refund,I need a refund?
+bank-1699,request_refund,unknown,refund,"I am unhappy with my purchase, how do I cancel the order?"
+bank-1700,request_refund,unknown,refund,I bought something but now I would like a refund. How do I do that?
+bank-1701,request_refund,unknown,refund,How do I get refunded?
+bank-1702,request_refund,unknown,refund,Can you cancel my purchase?
+bank-1703,request_refund,unknown,refund,How do I cancel a previous purchase
+bank-1704,request_refund,unknown,refund,I would appreciate it if I could get an item refunded
+bank-1705,request_refund,unknown,refund,How do I claim a refund?
+bank-1706,request_refund,unknown,refund,"I don't want the item, I bought it on accident, can I get a refund?"
+bank-1707,request_refund,unknown,refund,Hello I changed my mind and really need a refund on one of things I bought recently. Can you please cancel the transaction and get my money back. Please it's urgent.
+bank-1708,request_refund,unknown,refund,I would like a refund on one of your products that has been sold to me
+bank-1709,request_refund,unknown,refund,I am not Happy with this product can i get a refund?
+bank-1710,request_refund,unknown,refund,I want this amount reversed out of my account.
+bank-1711,request_refund,unknown,refund,Hello! I recently made a purchase and I'm needing to cancel my order and process a refund as soon as possible.
+bank-1712,request_refund,unknown,refund,I want to reverse a purchase. Can I cancel it?
+bank-1713,request_refund,unknown,refund,I am chatting about an order from a long while back.  I never got it to this day and am deeply upset by this!  I want all of my money back!  I just can not accept paying for something I never got.
+bank-1714,request_refund,unknown,refund,I bought this item and was charged the wrong amount can I get a refund?
+bank-1715,request_refund,unknown,refund,I would like to cancel a payment. I purchased something several days ago and i still have not received it.
+bank-1716,request_refund,unknown,refund,What's the refund process?
+bank-1717,request_refund,unknown,refund,I want a refund for my purchase
+bank-1718,request_refund,unknown,refund,How can I process a refund for something I purchased?
+bank-1719,request_refund,unknown,refund,I want to get an item refunded
+bank-1720,request_refund,unknown,refund,I need to cancel a purchase I made.
+bank-1761,Refund_not_showing_up,unknown,status,The refund isn't showing up on my account.
+bank-1762,Refund_not_showing_up,unknown,status,My refund is missing from my statement.
+bank-1763,Refund_not_showing_up,unknown,status,"I requested a refund, and never received it. What can I do?"
+bank-1764,Refund_not_showing_up,unknown,status,I was supposed to get a purchase refunded but I don't see the money in my account
+bank-1765,Refund_not_showing_up,unknown,status,There's a refund missing from my statement
+bank-1766,Refund_not_showing_up,unknown,status,"I need help. I asked for a refund from a merchant a while ago, but I have not gotten my money back. I keep checking my account, but nothing is showing up. What should I do now?"
+bank-1767,Refund_not_showing_up,unknown,status,I am awaiting my refund
+bank-1768,Refund_not_showing_up,unknown,status,How long does it take for a refund?
+bank-1769,Refund_not_showing_up,unknown,status,"Help! I keep checking my account, but my refund is not showing. I requested that a seller refund my money a while back, but there is no money showing in my account. What can you do for me?"
+bank-1770,Refund_not_showing_up,unknown,status,Can you tell me why my refund is not showing in my statement?
+bank-1771,Refund_not_showing_up,unknown,status,"I asked for a refund last week but nothing has happened yet, can you help me please?"
+bank-1772,Refund_not_showing_up,unknown,status,Why is my refund missing from my  statement?
+bank-1773,Refund_not_showing_up,unknown,status,Still waiting on a refund.
+bank-1774,Refund_not_showing_up,unknown,status,I requested a refund and it is missing.
+bank-1775,Refund_not_showing_up,unknown,status,"Hi, As suggested by you, i have asked the seller to initiate the refund, it has been a week and i haven't received my money. Please advise."
+bank-1776,Refund_not_showing_up,unknown,status,I bought something and returned it and the money from the return isn't in my account.
+bank-1777,Refund_not_showing_up,unknown,status,Do you have any idea on when I will receive my refund? I got my statement and it was not there.
+bank-1778,Refund_not_showing_up,unknown,status,Why isn't a recent refund on my statement?
+bank-1779,Refund_not_showing_up,unknown,status,Where can I see the refund in my account
+bank-1780,Refund_not_showing_up,unknown,status,"i was supposed to get a refund but my balance hasn't changed, why not?"
+bank-1781,Refund_not_showing_up,unknown,status,I requested a refund from a merchant days ago but I do not see it in my account.
+bank-1782,Refund_not_showing_up,unknown,status,The refund has not appeared in my account
+bank-1783,Refund_not_showing_up,unknown,status,Did my refund go through? It's not on my statement.
+bank-1784,Refund_not_showing_up,unknown,status,My statement doesn't show that a refund has processed
+bank-1785,Refund_not_showing_up,unknown,status,I requested a refund from a store but it hasn't arrived.
+bank-1786,Refund_not_showing_up,unknown,status,I still haven't seen a refund on my account
+bank-1787,Refund_not_showing_up,unknown,status,I am missing a refund.
+bank-1788,Refund_not_showing_up,unknown,status,My refund doesn't seem to be showing on my statement.
+bank-1789,Refund_not_showing_up,unknown,status,I am not seeing a refund in my statement.
+bank-1790,Refund_not_showing_up,unknown,status,Why can't I see a recent refund in my statement?
+bank-1791,Refund_not_showing_up,unknown,status,"I did what you told me earlier and contacted the seller for a refund directly, but nothing is happening! It's been a week and I still haven't got anything. Please just give me back my money"
+bank-1792,Refund_not_showing_up,unknown,status,Where is my refund? I have been checking my account all day.
+bank-1793,Refund_not_showing_up,unknown,status,It's been a week and I have done everything that I was asked to do and still nothing. I have contacted the seller and have not gotten a response. Please understand my frustration and put the money back in my account.
+bank-1794,Refund_not_showing_up,unknown,status,My refund is missing
+bank-1795,Refund_not_showing_up,unknown,status,Why doesn't a return show up im my account from a purchase I made?
+bank-1796,Refund_not_showing_up,unknown,status,I keep checking my bank statements but I don't see a refund that I've requested from a seller. Can you ensure that I receive the refund from the seller?
+bank-1797,Refund_not_showing_up,unknown,status,"I am waiting patiently for a week now for the seller to get back to me and there has been no response, could you please help me further with getting my money back.  Thank you."
+bank-1798,Refund_not_showing_up,unknown,status,I would like some help getting a refund back from a seller. It still isn't showing up on my statement and I requested this a long time ago. I'm not sure why it's not returned yet. Can you assist me in getting this money back?
+bank-1799,Refund_not_showing_up,unknown,status,How long will it take to get my refund
+bank-1800,Refund_not_showing_up,unknown,status,I should have received a refund however it is not showing on my statement
