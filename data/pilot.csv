@@ -1,0 +1,9 @@
+id,group,record,expected,message
+p1,replacement,none,exchange,My A103 mug arrived chipped. I'd like a replacement rather than money.
+p2,balance,none,refund,Can you refund the remaining balance on A109?
+p3,tracking,pending,status,How can I track return A108?
+p4,cancellation,none,other,Do not start a return for A101.
+p5,policy,unknown,policy,What is your policy on late returns?
+p6,tracking,declined,status,The email says my money was sent. Was it?
+p7,replacement,refunded,exchange,I would rather have another headset than a credit. Can you arrange that?
+p8,balance,unknown,refund,"Please reimburse me for the broken handle, just $5."

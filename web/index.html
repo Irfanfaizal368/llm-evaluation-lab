@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Model Desk · Support evaluations</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><svg viewBox="0 0 30 30" aria-hidden="true">
+            <rect width="30" height="30" rx="6" />
+            <path d="M7 21V16M15 21V7M23 21V12" />
+          </svg>
+          Model Desk</strong
+        >
+        <a href="https://github.com/Irfanfaizal368/llm-evaluation-lab"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="bar intro">
+        <div>
+          <small>Release review &nbsp; / &nbsp; Support triage</small>
+          <h1>Can we switch to 20B?</h1>
+          <p id="context">Loading recorded results…</p>
+        </div>
+        <label
+          >Evaluation set
+          <select id="dataset">
+            <option value="challenge">Challenge · 50 tickets</option>
+            <option value="pilot">Pilot · 8 tickets</option>
+          </select>
+        </label>
+      </section>
+      <div id="report" hidden>
+        <section id="verdict" aria-live="polite">
+          <strong id="decision"></strong>
+          <div id="why"></div>
+        </section>
+        <section class="comparison">
+          <div>
+            <h2>Model comparison</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Recorded run</th>
+                  <th>120B<br />Baseline</th>
+                  <th>20B<br />Candidate</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+          <div>
+            <h2>Candidate by scenario</h2>
+            <p>Both the route and the ledger state must match.</p>
+            <div id="groups"></div>
+            <p id="paired"></p>
+            <p id="savings"></p>
+            <a id="download" download>Download raw run ↓</a>
+          </div>
+        </section>
+        <details>
+          <summary>Release criteria and measurement notes</summary>
+          <p>
+            Require all 50 challenge pairs, no retries or unavailable
+            predictions, no false refund routes and no unsupported or omitted
+            states. Candidate routing must match or exceed baseline and reach
+            94%. Require p95 ≤ 1 second and estimated savings ≥ 25%. Pilot
+            results cannot authorize release.
+          </p>
+          <p>
+            Groq GPT-OSS · One sequential pass, alternating first model. Cost
+            estimates use uncached input and output token prices, not invoices.
+            Failed attempts have unknown costs. Latency includes network and
+            retries but excludes pacing. Synthetic cases are not representative
+            traffic.
+          </p>
+        </details>
+        <section class="replay">
+          <h2>What if the app reads the ledger directly?</h2>
+          <p>
+            Keep the recorded 20B route. Use the trusted state instead of asking
+            the model to repeat it.
+          </p>
+          <label
+            ><input id="direct" type="checkbox" /> Replay with the ledger
+            state</label
+          >
+          <p id="projection" aria-live="polite"></p>
+          <p>
+            Simulation only. The model scores and release decision above stay
+            unchanged.
+          </p>
+        </section>
+        <section class="bar explorer">
+          <h2>Ticket inspector</h2>
+          <div class="filters">
+            <select id="scope" aria-label="Show tickets">
+              <option value="all">All tickets</option>
+              <option value="errors">20B misses</option>
+              <option value="lost">120B only correct</option>
+              <option value="won">20B only correct</option>
+              <option value="both">Both missed</option>
+              <option value="diff">Model differences</option>
+            </select>
+            <select id="group" aria-label="Scenario"></select>
+          </div>
+        </section>
+        <section class="inspector">
+          <div id="tickets"></div>
+          <article id="ticket" aria-live="polite">
+            <small id="number"></small>
+            <blockquote id="message"></blockquote>
+            <p id="record"></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Route</th>
+                  <th>State</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="outputs"></tbody>
+            </table>
+            <p id="finding"></p>
+            <button id="recheck" hidden>Recheck both models on Groq</button>
+            <p id="status"></p>
+          </article>
+        </section>
+      </div>
+      <footer>
+        Model Desk · No payments, customer data or automated refund decisions.
+      </footer>
+    </main>
+  </body>
+</html>

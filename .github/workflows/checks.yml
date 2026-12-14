@@ -1,0 +1,47 @@
+name: Evaluate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff==0.14.10
+      - run: ruff check . && ruff format --check .
+      - run: node --check web/app.js
+      - run: python -m unittest discover
+      - run: python benchmark.py pilot
+      - name: Recompute challenge from archived measurements
+        run: |
+          python benchmark.py challenge > decision.json
+          cat decision.json
+          python - <<'PY'
+          import json, os
+          decision = json.load(open("decision.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              print("## 20B model release:", decision["decision"], file=f)
+              for reason in decision["reasons"]:
+                  print("-", reason, file=f)
+          if decision["decision"] == "HOLD":
+              print("::warning::20B model release blocked. See job summary.")
+          PY
+      - run: python export_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-desk
+          path: dist
+  promote:
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 benchmark.py challenge --enforce

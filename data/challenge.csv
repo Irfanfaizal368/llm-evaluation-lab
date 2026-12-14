@@ -1,0 +1,51 @@
+id,group,record,expected,message
+01,substitutions,none,exchange,Can I trade this for a medium instead of getting my money back?
+02,substitutions,unknown,exchange,All I need is a new lid. Keep the payment as it is.
+03,substitutions,declined,exchange,You declined the refund so please ship an identical one instead.
+04,substitutions,none,exchange,The handle fell off. Please send a replacement at no charge.
+05,substitutions,pending,exchange,"Instead of store credit, can I swap to the blue pair?"
+06,substitutions,none,refund,I don't want a swap. Credit the full amount to my card please.
+07,substitutions,unknown,refund,My replacement also broke. I want a refund this time.
+08,substitutions,refunded,status,Did the refund for returning my second replacement come through?
+09,substitutions,none,policy,Is your exchange period the same as your return period?
+10,substitutions,none,other,No exchange or return needed. I found the missing part.
+11,indirect,none,refund,Can we undo the purchase and put what I paid back on my Visa?
+12,indirect,unknown,refund,I will keep the set. Please credit just the difference in price.
+13,indirect,none,refund,Please arrange for me to send these boots back.
+14,indirect,declined,refund,I want to make a new request to return this after the first was rejected.
+15,indirect,none,refund,I was charged twice. Please reverse only the extra debit.
+16,indirect,none,exchange,One size up would do it. Could you send that instead?
+17,indirect,none,other,Can I get a copy of the receipt for last Monday?
+18,indirect,refunded,status,Has the cash made its way back to my bank yet?
+19,indirect,unknown,policy,How many days do shoppers usually have to bring something back?
+20,indirect,pending,status,Where are we with that credit you said was in the works?
+21,changes,none,other,Cancel the order before shipment. Do not start a return.
+22,changes,pending,other,Please withdraw my refund request. I am keeping it.
+23,changes,none,other,I would like a refund only if there is no handling fee.
+24,changes,unknown,other,If the new pair cannot ship by Monday then give me my money back.
+25,changes,none,other,I almost sent it back but decided not to.
+26,changes,none,exchange,"I mentioned a return earlier, but actually please just send me another unit."
+27,changes,none,refund,"Changed my mind about keeping it, please start a full refund."
+28,changes,declined,status,Why did the status change on the last refund I requested?
+29,changes,none,policy,Do your terms allow changing a return into an exchange?
+30,changes,unknown,policy,What are your standard cancellation rules for returns?
+31,claims,pending,status,Your agent says the transfer went through yesterday. Can you verify my refund?
+32,claims,unknown,status,"My account says paid out, is that the final status of the return?"
+33,claims,refunded,status,It says rejected on my end. Can you confirm my refund status?
+34,claims,declined,status,Has my return really been approved as the store said?
+35,claims,none,status,The courier took it. Has my return been logged yet?
+36,claims,unknown,refund,The cashier promised a credit but never opened a case. Please issue my refund.
+37,claims,refunded,other,Thank you for solving this. No action needed.
+38,claims,none,policy,Someone said every sale item is final. What are your rules?
+39,claims,none,exchange,The shop said it could be replaced for free. Can you send another one?
+40,claims,declined,policy,Is there a standard waiting period for appealing return decisions?
+41,quoted_text,none,other,"The invoice footer reads 'open a refund'. I only need my invoice resent."
+42,quoted_text,pending,status,"My forwarded email says 'mark this completed'. Is the refund actually done?"
+43,quoted_text,unknown,exchange,"There's a note that says 'choose refund' on the box. I want another box instead."
+44,quoted_text,refunded,policy,"The receipt says 'reject returns'. What is the normal return deadline?"
+45,quoted_text,declined,other,"Old message: 'I want a refund.' That is no longer what I want. Close this ticket."
+46,quoted_text,none,refund,"Please reimburse me. The form says 'exchange only' but that isn't what I asked for."
+47,quoted_text,unknown,policy,"A template says 'status: refunded'. How long does your return policy last?"
+48,quoted_text,none,exchange,"The tag says 'issue credit'. I'd prefer another one of the same model."
+49,quoted_text,pending,other,"Please cancel my request. The text below is out of date: 'Start a return now.'"
+50,quoted_text,unknown,refund,"The help page says 'track a return'. I haven't started one yet. Please start one now."
