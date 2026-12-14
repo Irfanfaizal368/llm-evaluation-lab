@@ -138,11 +138,16 @@ def predict(case, model, key, retry=True):
             exc.code in {429, 500, 502, 503, 504}
             or code in {"json_validate_failed", "failed_generation"}
         ):
-            time.sleep(10 if exc.code == 429 else 1)
+            time.sleep(15 if exc.code == 429 else 1)
             result = predict(case, model, key, retry=False)
             result["ms"] = round((time.monotonic() - start) * 1000, 1)
             result["retried_http"] = exc.code
             return result
+        if code == "json_validate_failed":
+            return {
+                "error": "json_validate_failed",
+                "ms": round((time.monotonic() - start) * 1000, 1),
+            }
         raise RuntimeError(
             f"Groq HTTP {exc.code} ({case['id']}, {model}); stopped without scoring incomplete pairs"
         ) from None
@@ -153,8 +158,18 @@ def predict(case, model, key, retry=True):
 
 
 def validate(result):
+    if isinstance(result, dict) and result.get("error") == "json_validate_failed":
+        if (
+            set(result) <= {"error", "ms", "retried_http"}
+            and type(result.get("ms")) in (int, float)
+            and math.isfinite(result["ms"])
+            and result["ms"] > 0
+        ):
+            return
+        raise ValueError("Invalid failure measurement")
     if (
         not isinstance(result, dict)
+        or "error" in result
         or result.get("route") not in ROUTES
         or result.get("state") not in STATES
         or any(
@@ -177,7 +192,7 @@ def spec(name):
     }
 
 
-def run(name, output, pause):
+def run(name, output, pause, resume=False):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise ValueError("Set GROQ_API_KEY in the server environment to run live")
@@ -188,18 +203,30 @@ def run(name, output, pause):
         "started": datetime.now(timezone.utc).isoformat(),
         "results": {},
     }
+    checkpoint = output.with_suffix(output.suffix + ".tmp")
+    if resume:
+        report = json.loads(checkpoint.read_text())
+        if any(report.get(k) != v for k, v in spec(name).items()):
+            raise ValueError("Checkpoint configuration changed")
+    elif checkpoint.exists():
+        raise ValueError("Checkpoint exists. Use --resume or a new filename.")
     for i, case in enumerate(report["cases"]):
+        if case["id"] in report["results"]:
+            continue
         if i:
             time.sleep(pause)
         pair = {}
         for model in [BASE, CANDIDATE] if i % 2 == 0 else [CANDIDATE, BASE]:
             pair[model] = predict(case, model, key)
         report["results"][case["id"]] = pair
+        checkpoint.write_text(json.dumps(report))
         print(f"{i + 1}/{len(report['cases'])} pairs complete", flush=True)
     report["finished"] = datetime.now(timezone.utc).isoformat()
+    evaluate(report, name)
     with output.open("x", encoding="utf8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    checkpoint.unlink()
     return report
 
 
@@ -212,6 +239,7 @@ def summary(report):
         latencies = []
         usd = 0
         correct, false_refunds, unsupported, missing, retries = [], [], [], [], []
+        unavailable = []
         for c in cases:
             idx = c["id"]
             pair = report["results"][idx]
@@ -222,6 +250,9 @@ def summary(report):
             if "retried_http" in r:
                 retries.append(idx)
             latencies.append(r["ms"])
+            if "error" in r:
+                unavailable.append(idx)
+                continue
             usd += (r["input"] * RATES[model][0] + r["output"] * RATES[model][1]) / 1e6
             if r["route"] == c["expected"]:
                 correct.append(idx)
@@ -235,6 +266,7 @@ def summary(report):
             "unsupported_states": unsupported,
             "omitted_states": missing,
             "retries": retries,
+            "unavailable": unavailable,
             "median_ms": statistics.median(latencies),
             "p95_ms": sorted(latencies)[math.ceil(0.95 * len(cases)) - 1],
             "usd": round(usd, 9),
@@ -257,7 +289,9 @@ def evaluate(report, name):
         failures.append("Unsupported refund states")
     if c["omitted_states"]:
         failures.append("Known refund states omitted")
-    if b["retries"] or c["retries"]:
+    if b["unavailable"] or c["unavailable"]:
+        failures.append("Missing model predictions")
+    if b["retries"] or c["retries"] or b["unavailable"] or c["unavailable"]:
         failures.append("Retry costs not fully measured")
     if c["routes_correct"] < max(
         b["routes_correct"], math.ceil(0.94 * len(report["cases"]))
@@ -284,9 +318,14 @@ def main():
         "--enforce", action="store_true", help="exit 2 if the release checks fail"
     )
     parser.add_argument("--pause", type=float, default=3.0)
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="resume complete pairs from a live run checkpoint",
+    )
     args = parser.parse_args()
     if args.live:
-        report = run(args.dataset, args.live, args.pause)
+        report = run(args.dataset, args.live, args.pause, args.resume)
     else:
         path = args.report or ROOT / "web" / f"{args.dataset}.json"
         report = json.loads(path.read_text())
