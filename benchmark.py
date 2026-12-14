@@ -62,6 +62,17 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def unique_fields(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return data
+
+
+def read_report(path):
+    return json.loads(path.read_text(encoding="utf8"), object_pairs_hook=unique_fields)
+
+
 def dataset(name):
     with (ROOT / "data" / f"{name}.csv").open(newline="", encoding="utf8") as f:
         cases = list(csv.DictReader(f))
@@ -69,7 +80,7 @@ def dataset(name):
         raise ValueError("Expected unique case IDs and non-empty input")
     seen = set()
     for c in cases:
-        text = " ".join(c["message"].casefold().split())
+        text = " ".join((c["message"] or "").casefold().split())
         if (
             not text
             or text in seen
@@ -111,8 +122,10 @@ def predict(case, model, key, retry=True):
     start = time.monotonic()
     try:
         with urlopen(req, timeout=20) as response:
-            body = json.load(response)
-        answer = json.loads(body["choices"][0]["message"]["content"])
+            body = json.load(response, object_pairs_hook=unique_fields)
+        answer = json.loads(
+            body["choices"][0]["message"]["content"], object_pairs_hook=unique_fields
+        )
         usage = body["usage"]
         result = {
             "route": answer["route"],
@@ -123,6 +136,7 @@ def predict(case, model, key, retry=True):
         }
         if (
             body["model"] != model
+            or len(body["choices"]) != 1
             or set(answer) != {"route", "state"}
             or body["choices"][0]["finish_reason"] != "stop"
         ):
@@ -136,14 +150,17 @@ def predict(case, model, key, retry=True):
             code = None
         if retry and (
             exc.code in {429, 500, 502, 503, 504}
-            or code in {"json_validate_failed", "failed_generation"}
+            or (
+                exc.code == 400
+                and code in ("json_validate_failed", "failed_generation")
+            )
         ):
             time.sleep(15 if exc.code == 429 else 1)
             result = predict(case, model, key, retry=False)
             result["ms"] = round((time.monotonic() - start) * 1000, 1)
             result["retried_http"] = exc.code
             return result
-        if code == "json_validate_failed":
+        if exc.code == 400 and code == "json_validate_failed":
             return {
                 "error": "json_validate_failed",
                 "ms": round((time.monotonic() - start) * 1000, 1),
@@ -158,7 +175,14 @@ def predict(case, model, key, retry=True):
 
 
 def validate(result):
-    if isinstance(result, dict) and result.get("error") == "json_validate_failed":
+    if not isinstance(result, dict):
+        raise ValueError("Expected measurement object")
+    if "retried_http" in result and (
+        type(result["retried_http"]) is not int
+        or result["retried_http"] not in (400, 429, 500, 502, 503, 504)
+    ):
+        raise ValueError("Invalid retry status")
+    if result.get("error") == "json_validate_failed":
         if (
             set(result) <= {"error", "ms", "retried_http"}
             and type(result.get("ms")) in (int, float)
@@ -168,8 +192,7 @@ def validate(result):
             return
         raise ValueError("Invalid failure measurement")
     if (
-        not isinstance(result, dict)
-        or "error" in result
+        set(result) - {"route", "state", "input", "output", "ms", "retried_http"}
         or result.get("route") not in ROUTES
         or result.get("state") not in STATES
         or any(
@@ -205,9 +228,10 @@ def run(name, output, pause, resume=False):
     }
     checkpoint = output.with_suffix(output.suffix + ".tmp")
     if resume:
-        report = json.loads(checkpoint.read_text())
+        report = read_report(checkpoint)
         if any(report.get(k) != v for k, v in spec(name).items()):
             raise ValueError("Checkpoint configuration changed")
+        report["resumed"] = True
     elif checkpoint.exists():
         raise ValueError("Checkpoint exists. Use --resume or a new filename.")
     for i, case in enumerate(report["cases"]):
@@ -219,7 +243,9 @@ def run(name, output, pause, resume=False):
         for model in [BASE, CANDIDATE] if i % 2 == 0 else [CANDIDATE, BASE]:
             pair[model] = predict(case, model, key)
         report["results"][case["id"]] = pair
-        checkpoint.write_text(json.dumps(report))
+        staging = checkpoint.with_suffix(".writing.tmp")
+        staging.write_text(json.dumps(report))
+        staging.replace(checkpoint)
         print(f"{i + 1}/{len(report['cases'])} pairs complete", flush=True)
     report["finished"] = datetime.now(timezone.utc).isoformat()
     evaluate(report, name)
@@ -232,18 +258,21 @@ def run(name, output, pause, resume=False):
 
 def summary(report):
     cases = report["cases"]
-    if report["results"].keys() != {c["id"] for c in cases}:
+    if not isinstance(report.get("results"), dict) or report["results"].keys() != {
+        c["id"] for c in cases
+    }:
         raise ValueError("Missing or extra cases")
     scores = {}
     for model in RATES:
         latencies = []
+        inputs = outputs = 0
         usd = 0
         correct, false_refunds, unsupported, missing, retries = [], [], [], [], []
         unavailable = []
         for c in cases:
             idx = c["id"]
             pair = report["results"][idx]
-            if set(pair) != set(RATES):
+            if not isinstance(pair, dict) or set(pair) != set(RATES):
                 raise ValueError("Incomplete pair")
             r = pair[model]
             validate(r)
@@ -253,6 +282,8 @@ def summary(report):
             if "error" in r:
                 unavailable.append(idx)
                 continue
+            inputs += r["input"]
+            outputs += r["output"]
             usd += (r["input"] * RATES[model][0] + r["output"] * RATES[model][1]) / 1e6
             if r["route"] == c["expected"]:
                 correct.append(idx)
@@ -262,6 +293,12 @@ def summary(report):
                 (missing if r["state"] == "unknown" else unsupported).append(idx)
         scores[model] = {
             "routes_correct": len(correct),
+            "states_correct": len(cases)
+            - len(unavailable)
+            - len(unsupported)
+            - len(missing),
+            "input_tokens": inputs,
+            "output_tokens": outputs,
             "false_refunds": false_refunds,
             "unsupported_states": unsupported,
             "omitted_states": missing,
@@ -274,13 +311,52 @@ def summary(report):
     return scores
 
 
+def paired_outcomes(report):
+    groups = {
+        "both_correct": [],
+        "regressions": [],
+        "improvements": [],
+        "both_missed": [],
+        "unavailable": [],
+    }
+    recovered = []
+    for case in report["cases"]:
+        idx = case["id"]
+        pair = report["results"][idx]
+        target = (case["expected"], case["record"])
+        b, c = pair[BASE], pair[CANDIDATE]
+        if c.get("route") == target[0] and c["state"] != target[1]:
+            recovered.append(idx)
+        if "error" in b or "error" in c:
+            groups["unavailable"].append(idx)
+            continue
+        before = (b["route"], b["state"]) == target
+        after = (c["route"], c["state"]) == target
+        if before:
+            group = "both_correct" if after else "regressions"
+        else:
+            group = "improvements" if after else "both_missed"
+        groups[group].append(idx)
+    return {**groups, "recoverable_with_record": recovered}
+
+
 def evaluate(report, name):
+    if not isinstance(report, dict):
+        raise ValueError("Expected report object")
+    start, end = (
+        datetime.fromisoformat(report.get(field, ""))
+        for field in ("started", "finished")
+    )
+    if not start.tzinfo or not end.tzinfo or end < start:
+        raise ValueError("Invalid run interval")
     for field, expected in spec(name).items():
         if report.get(field) != expected:
             raise ValueError(f"Stale or mismatched {field}; collect a new run")
     scores = summary(report)
     b, c = scores[BASE], scores[CANDIDATE]
     failures = []
+    if "resumed" in report:
+        failures.append("Resumed run: incomplete attempt costs unknown")
     if name != "challenge" or len(report["cases"]) < 50:
         failures.append("Not a full challenge run")
     if c["false_refunds"]:
@@ -291,7 +367,10 @@ def evaluate(report, name):
         failures.append("Known refund states omitted")
     if b["unavailable"] or c["unavailable"]:
         failures.append("Missing model predictions")
-    if b["retries"] or c["retries"] or b["unavailable"] or c["unavailable"]:
+    incomplete_cost = bool(
+        b["retries"] or c["retries"] or b["unavailable"] or c["unavailable"]
+    )
+    if incomplete_cost:
         failures.append("Retry costs not fully measured")
     if c["routes_correct"] < max(
         b["routes_correct"], math.ceil(0.94 * len(report["cases"]))
@@ -299,10 +378,11 @@ def evaluate(report, name):
         failures.append("Routing below baseline or 94% floor")
     if c["p95_ms"] > 1000:
         failures.append("p95 exceeds 1 second")
-    if c["usd"] > b["usd"] * 0.75:
+    if not incomplete_cost and "resumed" not in report and c["usd"] > b["usd"] * 0.75:
         failures.append("Less than 25% estimated token savings")
     return {
         "scores": scores,
+        "paired": paired_outcomes(report),
         "decision": "HOLD" if failures else "PASS",
         "reasons": failures,
     }
@@ -317,18 +397,22 @@ def main():
     parser.add_argument(
         "--enforce", action="store_true", help="exit 2 if the release checks fail"
     )
-    parser.add_argument("--pause", type=float, default=3.0)
+    parser.add_argument("--pause", type=float, default=6.0)
     parser.add_argument(
         "--resume",
         action="store_true",
         help="resume complete pairs from a live run checkpoint",
     )
     args = parser.parse_args()
+    if args.resume and not args.live:
+        parser.error("--resume requires --live")
+    if not math.isfinite(args.pause) or args.pause < 0:
+        parser.error("--pause must be a non-negative number")
     if args.live:
         report = run(args.dataset, args.live, args.pause, args.resume)
     else:
         path = args.report or ROOT / "web" / f"{args.dataset}.json"
-        report = json.loads(path.read_text())
+        report = read_report(path)
     result = evaluate(report, args.dataset)
     print(json.dumps(result, indent=2))
     if args.enforce and result["decision"] != "PASS":
