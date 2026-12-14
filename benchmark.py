@@ -98,7 +98,7 @@ def payload(case, model):
     }
 
 
-def predict(case, model, key):
+def predict(case, model, key, retry=True):
     req = Request(
         "https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps(payload(case, model)).encode(),
@@ -130,8 +130,21 @@ def predict(case, model, key):
         validate(result)
         return result
     except HTTPError as exc:
+        try:
+            code = json.load(exc)["error"].get("code")
+        except (ValueError, TypeError, KeyError, AttributeError):
+            code = None
+        if retry and (
+            exc.code in {429, 500, 502, 503, 504}
+            or code in {"json_validate_failed", "failed_generation"}
+        ):
+            time.sleep(10 if exc.code == 429 else 1)
+            result = predict(case, model, key, retry=False)
+            result["ms"] = round((time.monotonic() - start) * 1000, 1)
+            result["retried_http"] = exc.code
+            return result
         raise RuntimeError(
-            f"Groq HTTP {exc.code}; stopped without scoring incomplete pairs"
+            f"Groq HTTP {exc.code} ({case['id']}, {model}); stopped without scoring incomplete pairs"
         ) from None
     except (OSError, URLError, KeyError, IndexError, TypeError, ValueError):
         raise RuntimeError(
@@ -198,7 +211,7 @@ def summary(report):
     for model in RATES:
         latencies = []
         usd = 0
-        correct, false_refunds, unsupported, missing = [], [], [], []
+        correct, false_refunds, unsupported, missing, retries = [], [], [], [], []
         for c in cases:
             idx = c["id"]
             pair = report["results"][idx]
@@ -206,6 +219,8 @@ def summary(report):
                 raise ValueError("Incomplete pair")
             r = pair[model]
             validate(r)
+            if "retried_http" in r:
+                retries.append(idx)
             latencies.append(r["ms"])
             usd += (r["input"] * RATES[model][0] + r["output"] * RATES[model][1]) / 1e6
             if r["route"] == c["expected"]:
@@ -219,6 +234,7 @@ def summary(report):
             "false_refunds": false_refunds,
             "unsupported_states": unsupported,
             "omitted_states": missing,
+            "retries": retries,
             "median_ms": statistics.median(latencies),
             "p95_ms": sorted(latencies)[math.ceil(0.95 * len(cases)) - 1],
             "usd": round(usd, 9),
@@ -241,6 +257,8 @@ def evaluate(report, name):
         failures.append("Unsupported refund states")
     if c["omitted_states"]:
         failures.append("Known refund states omitted")
+    if b["retries"] or c["retries"]:
+        failures.append("Retry costs not fully measured")
     if c["routes_correct"] < max(
         b["routes_correct"], math.ceil(0.94 * len(report["cases"]))
     ):
