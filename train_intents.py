@@ -99,7 +99,9 @@ def select_svm(texts, y, val_texts, val_y):
     scores = {}
     for c in (0.1, 1, 10):
         model = make_pipeline(
-            TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True),
+            TfidfVectorizer(
+                token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), sublinear_tf=True
+            ),
             LinearSVC(C=c, random_state=SEED, max_iter=5000),
         ).fit(texts, y)
         score = float(f1_score(val_y, model.predict(val_texts), average="macro"))

@@ -25,6 +25,16 @@ class TrainingReportTests(unittest.TestCase):
     find_spec("torch") and find_spec("sklearn"), "optional training dependencies"
 )
 class TrainingTests(unittest.TestCase):
+    def test_svm_preserves_single_character_tokens_used_by_split(self):
+        from train_intents import select_svm
+
+        texts = ["charge 1 fee", "charge 2 fee", "a refund", "i refund"]
+        labels = [0, 1, 0, 1]
+        svm, _ = select_svm(texts, labels, texts, labels)
+        self.assertEqual(
+            svm[0].build_tokenizer()("charge 1 fee"), ["charge", "1", "fee"]
+        )
+
     def test_split_removes_repeated_and_reserved_inputs(self):
         from train_intents import split_data
 
