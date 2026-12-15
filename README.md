@@ -2,11 +2,23 @@
 
 **Can a support team switch to a smaller model without misrouting tickets or misreporting a refund?** This lab compares Groq-hosted GPT-OSS 120B and 20B on the same customer messages and ledger records. It never approves a refund or moves money.
 
-[Watch the 40-second live recheck](docs/model-desk-live-demo.mp4) · [Inspect the 50 tickets](data/challenge.csv) · [Download the raw comparison](web/challenge.json)
+**Python · Groq API · JavaScript · scikit-learn · PyTorch**
+
+[Explore the public replay](https://irfanfaizal368.github.io/llm-evaluation-lab/) · [Watch the 40-second live recheck](docs/model-desk-live-demo.mp4) · [Run offline](#run-it-in-a-minute) · [Architecture](#how-it-works)
+
+| Evaluation | Question | Evidence |
+| --- | --- | --- |
+| Release decision | Can a lower-cost model preserve routing and ledger accuracy? | [50 synthetic tickets](data/challenge.csv) · [Predictions](web/challenge.json) |
+| External diagnostic | Where do banking labels disagree with retail policy? | [80 messages and class errors](docs/errors.md) |
+| Supervised learning | Does a neural encoder beat a TF-IDF baseline? | [77 intents, validation selection and 3,080 test cases](docs/training.md) |
+
+The last two experiments use Banking77. They do not contain payment records or determine the release decision.
 
 ## Decision: HOLD
 
 Both models routed **96%** of the tickets correctly. On ticket 37, however, the customer wrote “Thank you for solving this. No action needed.” The ledger showed a completed refund. Both models correctly routed the message to `other`, but 20B reported **no refund requests**. The live recheck in the video reproduced the error.
+
+![Ticket 37: identical routing decisions but different claims about a completed refund](docs/inspector.webp)
 
 | One paired Groq run · 14 Dec 2026 UTC | 120B baseline | 20B candidate |
 | --- | ---: | ---: |
@@ -30,15 +42,18 @@ Both models routed **96%** of the tickets correctly. On ticket 37, however, the 
 Python 3.10+ and a browser. No packages, account or API key needed for replay.
 
 ```sh
+python3 benchmark.py challenge
 python3 server.py
 ```
+
+The scorer reads archived responses. `HOLD` is the expected model decision, not a failed command. The [CPU training guide](docs/training.md) has separate installation instructions for the optional ML experiment.
 
 Open [the local dashboard](http://127.0.0.1:8340/). Select **20B misses**, inspect a ticket, then switch on **Replay with the ledger state**. The replay keeps the recorded routing decisions but replaces model-generated states with the supplied records. It demonstrates an architectural alternative, not a new model run or a change to the verdict.
 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     C[Labelled CSV] --> P[Customer text and trusted record]
     P --> A[Groq GPT-OSS 120B]
     P --> B[Groq GPT-OSS 20B]

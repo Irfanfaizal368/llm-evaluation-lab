@@ -1,0 +1,3484 @@
+{
+  "source_sha256": {
+    "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+    "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+  },
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "sklearn": "1.7.2",
+    "numpy": "1.26.4"
+  },
+  "seed": 42,
+  "splits": {
+    "train": {
+      "size": 7932,
+      "sha256": "79f9ee38b5ad3bd06cc14dfa6e20779711ec343c0cf27573771c0565287090f4"
+    },
+    "validation": {
+      "size": 1984,
+      "sha256": "458e7808dac461eadb3990fef3859a04d628d87142ffcc26027090a2fc394828"
+    },
+    "test": {
+      "size": 3080,
+      "sha256": "1c91cf70c04eeace96caf153671682e1c4e20f88c347e6b73dfa12ae8eee91d2"
+    }
+  },
+  "selected_on_validation": "svm",
+  "svm": {
+    "C": 1,
+    "validation_macro_f1": {
+      "0.1": 0.8518615644551518,
+      "1": 0.8945967026502709,
+      "10": 0.8916884965216372
+    },
+    "test": {
+      "accuracy": 0.8876623376623377,
+      "macro_f1": 0.8875092513810302,
+      "per_class": {
+        "Refund_not_showing_up": {
+          "precision": 0.9487179487179487,
+          "recall": 0.925,
+          "f1-score": 0.9367088607594937,
+          "support": 40.0
+        },
+        "activate_my_card": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1-score": 0.9743589743589743,
+          "support": 40.0
+        },
+        "age_limit": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 40.0
+        },
+        "apple_pay_or_google_pay": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1-score": 0.9873417721518988,
+          "support": 40.0
+        },
+        "atm_support": {
+          "precision": 0.8571428571428571,
+          "recall": 0.9,
+          "f1-score": 0.8780487804878049,
+          "support": 40.0
+        },
+        "automatic_top_up": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1-score": 0.9873417721518988,
+          "support": 40.0
+        },
+        "balance_not_updated_after_bank_transfer": {
+          "precision": 0.6382978723404256,
+          "recall": 0.75,
+          "f1-score": 0.6896551724137931,
+          "support": 40.0
+        },
+        "balance_not_updated_after_cheque_or_cash_deposit": {
+          "precision": 0.8780487804878049,
+          "recall": 0.9,
+          "f1-score": 0.8888888888888888,
+          "support": 40.0
+        },
+        "beneficiary_not_allowed": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 40.0
+        },
+        "cancel_transfer": {
+          "precision": 0.9743589743589743,
+          "recall": 0.95,
+          "f1-score": 0.9620253164556962,
+          "support": 40.0
+        },
+        "card_about_to_expire": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1-score": 0.975609756097561,
+          "support": 40.0
+        },
+        "card_acceptance": {
+          "precision": 0.8857142857142857,
+          "recall": 0.775,
+          "f1-score": 0.8266666666666667,
+          "support": 40.0
+        },
+        "card_arrival": {
+          "precision": 0.9210526315789473,
+          "recall": 0.875,
+          "f1-score": 0.8974358974358975,
+          "support": 40.0
+        },
+        "card_delivery_estimate": {
+          "precision": 0.8333333333333334,
+          "recall": 0.875,
+          "f1-score": 0.8536585365853658,
+          "support": 40.0
+        },
+        "card_linking": {
+          "precision": 0.8863636363636364,
+          "recall": 0.975,
+          "f1-score": 0.9285714285714286,
+          "support": 40.0
+        },
+        "card_not_working": {
+          "precision": 0.723404255319149,
+          "recall": 0.85,
+          "f1-score": 0.7816091954022989,
+          "support": 40.0
+        },
+        "card_payment_fee_charged": {
+          "precision": 0.9487179487179487,
+          "recall": 0.925,
+          "f1-score": 0.9367088607594937,
+          "support": 40.0
+        },
+        "card_payment_not_recognised": {
+          "precision": 0.9117647058823529,
+          "recall": 0.775,
+          "f1-score": 0.8378378378378378,
+          "support": 40.0
+        },
+        "card_payment_wrong_exchange_rate": {
+          "precision": 0.8636363636363636,
+          "recall": 0.95,
+          "f1-score": 0.9047619047619048,
+          "support": 40.0
+        },
+        "card_swallowed": {
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1-score": 0.918918918918919,
+          "support": 40.0
+        },
+        "cash_withdrawal_charge": {
+          "precision": 0.9736842105263158,
+          "recall": 0.925,
+          "f1-score": 0.9487179487179487,
+          "support": 40.0
+        },
+        "cash_withdrawal_not_recognised": {
+          "precision": 0.8571428571428571,
+          "recall": 0.9,
+          "f1-score": 0.8780487804878049,
+          "support": 40.0
+        },
+        "change_pin": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 40.0
+        },
+        "compromised_card": {
+          "precision": 0.8536585365853658,
+          "recall": 0.875,
+          "f1-score": 0.8641975308641975,
+          "support": 40.0
+        },
+        "contactless_not_working": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1-score": 0.9743589743589743,
+          "support": 40.0
+        },
+        "country_support": {
+          "precision": 0.8260869565217391,
+          "recall": 0.95,
+          "f1-score": 0.8837209302325582,
+          "support": 40.0
+        },
+        "declined_card_payment": {
+          "precision": 0.7551020408163265,
+          "recall": 0.925,
+          "f1-score": 0.8314606741573034,
+          "support": 40.0
+        },
+        "declined_cash_withdrawal": {
+          "precision": 0.8333333333333334,
+          "recall": 0.875,
+          "f1-score": 0.8536585365853658,
+          "support": 40.0
+        },
+        "declined_transfer": {
+          "precision": 0.9428571428571428,
+          "recall": 0.825,
+          "f1-score": 0.88,
+          "support": 40.0
+        },
+        "direct_debit_payment_not_recognised": {
+          "precision": 0.8974358974358975,
+          "recall": 0.875,
+          "f1-score": 0.8860759493670886,
+          "support": 40.0
+        },
+        "disposable_card_limits": {
+          "precision": 0.918918918918919,
+          "recall": 0.85,
+          "f1-score": 0.8831168831168831,
+          "support": 40.0
+        },
+        "edit_personal_details": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1-score": 0.975609756097561,
+          "support": 40.0
+        },
+        "exchange_charge": {
+          "precision": 0.85,
+          "recall": 0.85,
+          "f1-score": 0.85,
+          "support": 40.0
+        },
+        "exchange_rate": {
+          "precision": 0.9047619047619048,
+          "recall": 0.95,
+          "f1-score": 0.926829268292683,
+          "support": 40.0
+        },
+        "exchange_via_app": {
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1-score": 0.8571428571428571,
+          "support": 40.0
+        },
+        "extra_charge_on_statement": {
+          "precision": 0.9487179487179487,
+          "recall": 0.925,
+          "f1-score": 0.9367088607594937,
+          "support": 40.0
+        },
+        "failed_transfer": {
+          "precision": 0.7021276595744681,
+          "recall": 0.825,
+          "f1-score": 0.7586206896551724,
+          "support": 40.0
+        },
+        "fiat_currency_support": {
+          "precision": 0.8787878787878788,
+          "recall": 0.725,
+          "f1-score": 0.7945205479452054,
+          "support": 40.0
+        },
+        "get_disposable_virtual_card": {
+          "precision": 0.918918918918919,
+          "recall": 0.85,
+          "f1-score": 0.8831168831168831,
+          "support": 40.0
+        },
+        "get_physical_card": {
+          "precision": 0.8695652173913043,
+          "recall": 1.0,
+          "f1-score": 0.9302325581395349,
+          "support": 40.0
+        },
+        "getting_spare_card": {
+          "precision": 0.9210526315789473,
+          "recall": 0.875,
+          "f1-score": 0.8974358974358975,
+          "support": 40.0
+        },
+        "getting_virtual_card": {
+          "precision": 0.76,
+          "recall": 0.95,
+          "f1-score": 0.8444444444444444,
+          "support": 40.0
+        },
+        "lost_or_stolen_card": {
+          "precision": 0.8604651162790697,
+          "recall": 0.925,
+          "f1-score": 0.891566265060241,
+          "support": 40.0
+        },
+        "lost_or_stolen_phone": {
+          "precision": 0.975,
+          "recall": 0.975,
+          "f1-score": 0.975,
+          "support": 40.0
+        },
+        "order_physical_card": {
+          "precision": 0.8461538461538461,
+          "recall": 0.825,
+          "f1-score": 0.8354430379746836,
+          "support": 40.0
+        },
+        "passcode_forgotten": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1-score": 0.9873417721518988,
+          "support": 40.0
+        },
+        "pending_card_payment": {
+          "precision": 0.8409090909090909,
+          "recall": 0.925,
+          "f1-score": 0.8809523809523809,
+          "support": 40.0
+        },
+        "pending_cash_withdrawal": {
+          "precision": 0.925,
+          "recall": 0.925,
+          "f1-score": 0.925,
+          "support": 40.0
+        },
+        "pending_top_up": {
+          "precision": 0.8648648648648649,
+          "recall": 0.8,
+          "f1-score": 0.8311688311688312,
+          "support": 40.0
+        },
+        "pending_transfer": {
+          "precision": 0.8620689655172413,
+          "recall": 0.625,
+          "f1-score": 0.7246376811594203,
+          "support": 40.0
+        },
+        "pin_blocked": {
+          "precision": 0.9444444444444444,
+          "recall": 0.85,
+          "f1-score": 0.8947368421052632,
+          "support": 40.0
+        },
+        "receiving_money": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1-score": 0.9873417721518988,
+          "support": 40.0
+        },
+        "request_refund": {
+          "precision": 0.9024390243902439,
+          "recall": 0.925,
+          "f1-score": 0.9135802469135802,
+          "support": 40.0
+        },
+        "reverted_card_payment?": {
+          "precision": 0.8571428571428571,
+          "recall": 0.9,
+          "f1-score": 0.8780487804878049,
+          "support": 40.0
+        },
+        "supported_cards_and_currencies": {
+          "precision": 0.8043478260869565,
+          "recall": 0.925,
+          "f1-score": 0.8604651162790697,
+          "support": 40.0
+        },
+        "terminate_account": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1-score": 0.975609756097561,
+          "support": 40.0
+        },
+        "top_up_by_bank_transfer_charge": {
+          "precision": 0.8918918918918919,
+          "recall": 0.825,
+          "f1-score": 0.8571428571428571,
+          "support": 40.0
+        },
+        "top_up_by_card_charge": {
+          "precision": 0.9459459459459459,
+          "recall": 0.875,
+          "f1-score": 0.9090909090909091,
+          "support": 40.0
+        },
+        "top_up_by_cash_or_cheque": {
+          "precision": 0.8717948717948718,
+          "recall": 0.85,
+          "f1-score": 0.8607594936708861,
+          "support": 40.0
+        },
+        "top_up_failed": {
+          "precision": 0.8048780487804879,
+          "recall": 0.825,
+          "f1-score": 0.8148148148148148,
+          "support": 40.0
+        },
+        "top_up_limits": {
+          "precision": 0.9069767441860465,
+          "recall": 0.975,
+          "f1-score": 0.9397590361445783,
+          "support": 40.0
+        },
+        "top_up_reverted": {
+          "precision": 0.8048780487804879,
+          "recall": 0.825,
+          "f1-score": 0.8148148148148148,
+          "support": 40.0
+        },
+        "topping_up_by_card": {
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1-score": 0.8,
+          "support": 40.0
+        },
+        "transaction_charged_twice": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 40.0
+        },
+        "transfer_fee_charged": {
+          "precision": 0.925,
+          "recall": 0.925,
+          "f1-score": 0.925,
+          "support": 40.0
+        },
+        "transfer_into_account": {
+          "precision": 0.85,
+          "recall": 0.85,
+          "f1-score": 0.85,
+          "support": 40.0
+        },
+        "transfer_not_received_by_recipient": {
+          "precision": 0.8205128205128205,
+          "recall": 0.8,
+          "f1-score": 0.810126582278481,
+          "support": 40.0
+        },
+        "transfer_timing": {
+          "precision": 0.8378378378378378,
+          "recall": 0.775,
+          "f1-score": 0.8051948051948052,
+          "support": 40.0
+        },
+        "unable_to_verify_identity": {
+          "precision": 0.8536585365853658,
+          "recall": 0.875,
+          "f1-score": 0.8641975308641975,
+          "support": 40.0
+        },
+        "verify_my_identity": {
+          "precision": 0.7948717948717948,
+          "recall": 0.775,
+          "f1-score": 0.7848101265822784,
+          "support": 40.0
+        },
+        "verify_source_of_funds": {
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.9523809523809523,
+          "support": 40.0
+        },
+        "verify_top_up": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1-score": 0.975609756097561,
+          "support": 40.0
+        },
+        "virtual_card_not_working": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 40.0
+        },
+        "visa_or_mastercard": {
+          "precision": 0.9736842105263158,
+          "recall": 0.925,
+          "f1-score": 0.9487179487179487,
+          "support": 40.0
+        },
+        "why_verify_identity": {
+          "precision": 0.8648648648648649,
+          "recall": 0.8,
+          "f1-score": 0.8311688311688312,
+          "support": 40.0
+        },
+        "wrong_amount_of_cash_received": {
+          "precision": 0.8780487804878049,
+          "recall": 0.9,
+          "f1-score": 0.8888888888888888,
+          "support": 40.0
+        },
+        "wrong_exchange_rate_for_cash_withdrawal": {
+          "precision": 0.8529411764705882,
+          "recall": 0.725,
+          "f1-score": 0.7837837837837838,
+          "support": 40.0
+        }
+      },
+      "confusions": [
+        [
+          "virtual_card_not_working",
+          "getting_virtual_card",
+          6
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "card_payment_wrong_exchange_rate",
+          5
+        ],
+        [
+          "pending_top_up",
+          "top_up_reverted",
+          4
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "balance_not_updated_after_bank_transfer",
+          4
+        ],
+        [
+          "card_acceptance",
+          "card_not_working",
+          4
+        ],
+        [
+          "why_verify_identity",
+          "unable_to_verify_identity",
+          4
+        ],
+        [
+          "why_verify_identity",
+          "verify_my_identity",
+          4
+        ],
+        [
+          "pending_transfer",
+          "balance_not_updated_after_bank_transfer",
+          4
+        ],
+        [
+          "pending_transfer",
+          "pending_card_payment",
+          4
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "transfer_not_received_by_recipient",
+          4
+        ],
+        [
+          "verify_my_identity",
+          "why_verify_identity",
+          4
+        ],
+        [
+          "card_arrival",
+          "card_delivery_estimate",
+          3
+        ],
+        [
+          "fiat_currency_support",
+          "supported_cards_and_currencies",
+          3
+        ],
+        [
+          "fiat_currency_support",
+          "exchange_via_app",
+          3
+        ],
+        [
+          "pin_blocked",
+          "get_physical_card",
+          3
+        ],
+        [
+          "pending_top_up",
+          "top_up_failed",
+          3
+        ],
+        [
+          "top_up_reverted",
+          "top_up_failed",
+          3
+        ],
+        [
+          "card_payment_not_recognised",
+          "compromised_card",
+          3
+        ],
+        [
+          "unable_to_verify_identity",
+          "verify_my_identity",
+          3
+        ],
+        [
+          "pending_transfer",
+          "failed_transfer",
+          3
+        ],
+        [
+          "transfer_timing",
+          "balance_not_updated_after_bank_transfer",
+          3
+        ],
+        [
+          "failed_transfer",
+          "beneficiary_not_allowed",
+          3
+        ],
+        [
+          "get_disposable_virtual_card",
+          "disposable_card_limits",
+          3
+        ],
+        [
+          "top_up_failed",
+          "top_up_reverted",
+          3
+        ],
+        [
+          "exchange_charge",
+          "exchange_via_app",
+          3
+        ],
+        [
+          "fiat_currency_support",
+          "country_support",
+          2
+        ],
+        [
+          "card_delivery_estimate",
+          "country_support",
+          2
+        ],
+        [
+          "card_not_working",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "exchange_via_app",
+          "fiat_currency_support",
+          2
+        ],
+        [
+          "lost_or_stolen_card",
+          "topping_up_by_card",
+          2
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "exchange_charge",
+          2
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "transfer_into_account",
+          2
+        ],
+        [
+          "wrong_amount_of_cash_received",
+          "declined_cash_withdrawal",
+          2
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "failed_transfer",
+          2
+        ],
+        [
+          "card_acceptance",
+          "country_support",
+          2
+        ],
+        [
+          "card_acceptance",
+          "atm_support",
+          2
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "top_up_by_cash_or_cheque",
+          2
+        ],
+        [
+          "card_payment_not_recognised",
+          "direct_debit_payment_not_recognised",
+          2
+        ],
+        [
+          "topping_up_by_card",
+          "top_up_by_cash_or_cheque",
+          2
+        ],
+        [
+          "topping_up_by_card",
+          "transfer_into_account",
+          2
+        ],
+        [
+          "disposable_card_limits",
+          "getting_spare_card",
+          2
+        ],
+        [
+          "disposable_card_limits",
+          "getting_virtual_card",
+          2
+        ],
+        [
+          "disposable_card_limits",
+          "get_disposable_virtual_card",
+          2
+        ],
+        [
+          "atm_support",
+          "declined_cash_withdrawal",
+          2
+        ],
+        [
+          "declined_cash_withdrawal",
+          "wrong_amount_of_cash_received",
+          2
+        ],
+        [
+          "declined_transfer",
+          "failed_transfer",
+          2
+        ],
+        [
+          "pending_transfer",
+          "transfer_timing",
+          2
+        ],
+        [
+          "card_swallowed",
+          "card_not_working",
+          2
+        ],
+        [
+          "transfer_timing",
+          "pending_transfer",
+          2
+        ],
+        [
+          "reverted_card_payment?",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "change_pin",
+          "get_physical_card",
+          2
+        ],
+        [
+          "transfer_into_account",
+          "balance_not_updated_after_bank_transfer",
+          2
+        ],
+        [
+          "getting_spare_card",
+          "card_linking",
+          2
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "supported_cards_and_currencies",
+          2
+        ],
+        [
+          "virtual_card_not_working",
+          "card_not_working",
+          2
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "wrong_amount_of_cash_received",
+          2
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "exchange_rate",
+          2
+        ],
+        [
+          "get_disposable_virtual_card",
+          "getting_virtual_card",
+          2
+        ],
+        [
+          "top_up_failed",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "transfer_timing",
+          2
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "pending_transfer",
+          2
+        ],
+        [
+          "cash_withdrawal_not_recognised",
+          "card_payment_not_recognised",
+          2
+        ],
+        [
+          "exchange_charge",
+          "exchange_rate",
+          2
+        ],
+        [
+          "top_up_by_card_charge",
+          "top_up_by_bank_transfer_charge",
+          2
+        ],
+        [
+          "verify_my_identity",
+          "verify_top_up",
+          2
+        ],
+        [
+          "verify_my_identity",
+          "unable_to_verify_identity",
+          2
+        ],
+        [
+          "card_arrival",
+          "get_physical_card",
+          1
+        ],
+        [
+          "card_arrival",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "card_linking",
+          "getting_spare_card",
+          1
+        ],
+        [
+          "exchange_rate",
+          "exchange_charge",
+          1
+        ],
+        [
+          "exchange_rate",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "card_payment_wrong_exchange_rate",
+          "transaction_charged_twice",
+          1
+        ],
+        [
+          "card_payment_wrong_exchange_rate",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "extra_charge_on_statement",
+          "card_payment_not_recognised",
+          1
+        ],
+        [
+          "extra_charge_on_statement",
+          "card_payment_fee_charged",
+          1
+        ],
+        [
+          "extra_charge_on_statement",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "pending_cash_withdrawal",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "pending_cash_withdrawal",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "pending_cash_withdrawal",
+          "transfer_timing",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "failed_transfer",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "exchange_charge",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "order_physical_card",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "card_arrival",
+          1
+        ],
+        [
+          "automatic_top_up",
+          "top_up_limits",
+          1
+        ],
+        [
+          "card_not_working",
+          "compromised_card",
+          1
+        ],
+        [
+          "card_not_working",
+          "card_about_to_expire",
+          1
+        ],
+        [
+          "card_not_working",
+          "pin_blocked",
+          1
+        ],
+        [
+          "card_not_working",
+          "order_physical_card",
+          1
+        ],
+        [
+          "exchange_via_app",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "exchange_via_app",
+          "exchange_charge",
+          1
+        ],
+        [
+          "lost_or_stolen_card",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "pin_blocked",
+          "card_not_working",
+          1
+        ],
+        [
+          "pin_blocked",
+          "card_linking",
+          1
+        ],
+        [
+          "pin_blocked",
+          "card_arrival",
+          1
+        ],
+        [
+          "contactless_not_working",
+          "card_not_working",
+          1
+        ],
+        [
+          "contactless_not_working",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "failed_transfer",
+          1
+        ],
+        [
+          "pending_top_up",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "cancel_transfer",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "cancel_transfer",
+          "pending_card_payment",
+          1
+        ],
+        [
+          "top_up_limits",
+          "pending_top_up",
+          1
+        ],
+        [
+          "wrong_amount_of_cash_received",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "wrong_amount_of_cash_received",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "card_payment_fee_charged",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "card_payment_fee_charged",
+          "direct_debit_payment_not_recognised",
+          1
+        ],
+        [
+          "card_payment_fee_charged",
+          "compromised_card",
+          1
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "pending_card_payment",
+          1
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "verify_source_of_funds",
+          1
+        ],
+        [
+          "supported_cards_and_currencies",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "supported_cards_and_currencies",
+          "verify_my_identity",
+          1
+        ],
+        [
+          "supported_cards_and_currencies",
+          "fiat_currency_support",
+          1
+        ],
+        [
+          "getting_virtual_card",
+          "order_physical_card",
+          1
+        ],
+        [
+          "getting_virtual_card",
+          "country_support",
+          1
+        ],
+        [
+          "card_acceptance",
+          "pending_card_payment",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "pending_top_up",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "request_refund",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "top_up_by_cash_or_cheque",
+          1
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "top_up_reverted",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "card_linking",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "card_acceptance",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "request_refund",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "unable_to_verify_identity",
+          "failed_transfer",
+          1
+        ],
+        [
+          "unable_to_verify_identity",
+          "why_verify_identity",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "order_physical_card",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "card_arrival",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "top_up_limits",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "verify_source_of_funds",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "top_up_failed",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "pending_top_up",
+          1
+        ],
+        [
+          "compromised_card",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "compromised_card",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "compromised_card",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "compromised_card",
+          "card_linking",
+          1
+        ],
+        [
+          "compromised_card",
+          "terminate_account",
+          1
+        ],
+        [
+          "atm_support",
+          "card_acceptance",
+          1
+        ],
+        [
+          "atm_support",
+          "verify_source_of_funds",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "Refund_not_showing_up",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "cash_withdrawal_charge",
+          1
+        ],
+        [
+          "passcode_forgotten",
+          "lost_or_stolen_phone",
+          1
+        ],
+        [
+          "declined_cash_withdrawal",
+          "card_not_working",
+          1
+        ],
+        [
+          "declined_cash_withdrawal",
+          "beneficiary_not_allowed",
+          1
+        ],
+        [
+          "declined_cash_withdrawal",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "pending_card_payment",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "pending_card_payment",
+          "transaction_charged_twice",
+          1
+        ],
+        [
+          "pending_card_payment",
+          "pending_top_up",
+          1
+        ],
+        [
+          "lost_or_stolen_phone",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "request_refund",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "request_refund",
+          "wrong_amount_of_cash_received",
+          1
+        ],
+        [
+          "request_refund",
+          "Refund_not_showing_up",
+          1
+        ],
+        [
+          "declined_transfer",
+          "transaction_charged_twice",
+          1
+        ],
+        [
+          "declined_transfer",
+          "cancel_transfer",
+          1
+        ],
+        [
+          "declined_transfer",
+          "declined_cash_withdrawal",
+          1
+        ],
+        [
+          "declined_transfer",
+          "card_not_working",
+          1
+        ],
+        [
+          "declined_transfer",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "Refund_not_showing_up",
+          "transfer_timing",
+          1
+        ],
+        [
+          "Refund_not_showing_up",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "Refund_not_showing_up",
+          "request_refund",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "direct_debit_payment_not_recognised",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "declined_transfer",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "pending_transfer",
+          "pending_cash_withdrawal",
+          1
+        ],
+        [
+          "pending_transfer",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "card_swallowed",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "card_swallowed",
+          "pending_cash_withdrawal",
+          1
+        ],
+        [
+          "card_swallowed",
+          "atm_support",
+          1
+        ],
+        [
+          "card_swallowed",
+          "declined_cash_withdrawal",
+          1
+        ],
+        [
+          "transfer_timing",
+          "failed_transfer",
+          1
+        ],
+        [
+          "transfer_timing",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "transfer_timing",
+          "card_about_to_expire",
+          1
+        ],
+        [
+          "transfer_timing",
+          "verify_source_of_funds",
+          1
+        ],
+        [
+          "reverted_card_payment?",
+          "top_up_failed",
+          1
+        ],
+        [
+          "reverted_card_payment?",
+          "request_refund",
+          1
+        ],
+        [
+          "change_pin",
+          "pin_blocked",
+          1
+        ],
+        [
+          "change_pin",
+          "visa_or_mastercard",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "exchange_via_app",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "failed_transfer",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "terminate_account",
+          1
+        ],
+        [
+          "transfer_fee_charged",
+          "top_up_by_bank_transfer_charge",
+          1
+        ],
+        [
+          "transfer_fee_charged",
+          "top_up_limits",
+          1
+        ],
+        [
+          "transfer_fee_charged",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "receiving_money",
+          "exchange_via_app",
+          1
+        ],
+        [
+          "failed_transfer",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "failed_transfer",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "failed_transfer",
+          "transfer_into_account",
+          1
+        ],
+        [
+          "failed_transfer",
+          "declined_transfer",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "edit_personal_details",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "failed_transfer",
+          1
+        ],
+        [
+          "getting_spare_card",
+          "transaction_charged_twice",
+          1
+        ],
+        [
+          "getting_spare_card",
+          "order_physical_card",
+          1
+        ],
+        [
+          "getting_spare_card",
+          "getting_virtual_card",
+          1
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "declined_cash_withdrawal",
+          1
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "card_acceptance",
+          1
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "order_physical_card",
+          "card_not_working",
+          1
+        ],
+        [
+          "order_physical_card",
+          "atm_support",
+          1
+        ],
+        [
+          "order_physical_card",
+          "country_support",
+          1
+        ],
+        [
+          "order_physical_card",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "order_physical_card",
+          "getting_virtual_card",
+          1
+        ],
+        [
+          "order_physical_card",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "order_physical_card",
+          "card_acceptance",
+          1
+        ],
+        [
+          "virtual_card_not_working",
+          "get_disposable_virtual_card",
+          1
+        ],
+        [
+          "virtual_card_not_working",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "exchange_charge",
+          1
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "pending_cash_withdrawal",
+          1
+        ],
+        [
+          "get_disposable_virtual_card",
+          "order_physical_card",
+          1
+        ],
+        [
+          "top_up_failed",
+          "pending_top_up",
+          1
+        ],
+        [
+          "top_up_failed",
+          "top_up_limits",
+          1
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "failed_transfer",
+          1
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "cash_withdrawal_not_recognised",
+          "compromised_card",
+          1
+        ],
+        [
+          "cash_withdrawal_not_recognised",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "exchange_charge",
+          "top_up_by_bank_transfer_charge",
+          1
+        ],
+        [
+          "top_up_by_card_charge",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "top_up_by_card_charge",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "top_up_by_card_charge",
+          "transfer_into_account",
+          1
+        ],
+        [
+          "activate_my_card",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "activate_my_card",
+          "card_payment_fee_charged",
+          1
+        ],
+        [
+          "cash_withdrawal_charge",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "cash_withdrawal_charge",
+          "atm_support",
+          1
+        ],
+        [
+          "cash_withdrawal_charge",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "apple_pay_or_google_pay",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "verify_my_identity",
+          "edit_personal_details",
+          1
+        ],
+        [
+          "country_support",
+          "atm_support",
+          1
+        ],
+        [
+          "country_support",
+          "fiat_currency_support",
+          1
+        ]
+      ]
+    }
+  },
+  "cnn": {
+    "epoch": 15,
+    "validation_macro_f1": [
+      0.6432221459361215,
+      0.7870918021331271,
+      0.83008102961483,
+      0.8555831138663633,
+      0.8537715953074001,
+      0.8587071364628467,
+      0.8624422733879094,
+      0.8776234709904694,
+      0.8694469226635855,
+      0.8719993908851186,
+      0.8831173699488029,
+      0.8711538593525188,
+      0.8738353526374093,
+      0.8803300524432026,
+      0.8838343745098617,
+      0.8818813087630111,
+      0.8763410400106326,
+      0.8792238714502915,
+      0.877760695529048
+    ],
+    "test": {
+      "accuracy": 0.8782467532467533,
+      "macro_f1": 0.87832609434395,
+      "per_class": {
+        "Refund_not_showing_up": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1-score": 0.9230769230769231,
+          "support": 40.0
+        },
+        "activate_my_card": {
+          "precision": 0.8837209302325582,
+          "recall": 0.95,
+          "f1-score": 0.9156626506024096,
+          "support": 40.0
+        },
+        "age_limit": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1-score": 0.9873417721518988,
+          "support": 40.0
+        },
+        "apple_pay_or_google_pay": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 40.0
+        },
+        "atm_support": {
+          "precision": 1.0,
+          "recall": 0.825,
+          "f1-score": 0.9041095890410958,
+          "support": 40.0
+        },
+        "automatic_top_up": {
+          "precision": 0.9736842105263158,
+          "recall": 0.925,
+          "f1-score": 0.9487179487179487,
+          "support": 40.0
+        },
+        "balance_not_updated_after_bank_transfer": {
+          "precision": 0.775,
+          "recall": 0.775,
+          "f1-score": 0.775,
+          "support": 40.0
+        },
+        "balance_not_updated_after_cheque_or_cash_deposit": {
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "f1-score": 0.9113924050632911,
+          "support": 40.0
+        },
+        "beneficiary_not_allowed": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1-score": 0.9230769230769231,
+          "support": 40.0
+        },
+        "cancel_transfer": {
+          "precision": 0.925,
+          "recall": 0.925,
+          "f1-score": 0.925,
+          "support": 40.0
+        },
+        "card_about_to_expire": {
+          "precision": 0.9487179487179487,
+          "recall": 0.925,
+          "f1-score": 0.9367088607594937,
+          "support": 40.0
+        },
+        "card_acceptance": {
+          "precision": 0.8484848484848485,
+          "recall": 0.7,
+          "f1-score": 0.7671232876712328,
+          "support": 40.0
+        },
+        "card_arrival": {
+          "precision": 0.8974358974358975,
+          "recall": 0.875,
+          "f1-score": 0.8860759493670886,
+          "support": 40.0
+        },
+        "card_delivery_estimate": {
+          "precision": 0.8048780487804879,
+          "recall": 0.825,
+          "f1-score": 0.8148148148148148,
+          "support": 40.0
+        },
+        "card_linking": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1-score": 0.9411764705882353,
+          "support": 40.0
+        },
+        "card_not_working": {
+          "precision": 0.6862745098039216,
+          "recall": 0.875,
+          "f1-score": 0.7692307692307693,
+          "support": 40.0
+        },
+        "card_payment_fee_charged": {
+          "precision": 0.9069767441860465,
+          "recall": 0.975,
+          "f1-score": 0.9397590361445783,
+          "support": 40.0
+        },
+        "card_payment_not_recognised": {
+          "precision": 0.825,
+          "recall": 0.825,
+          "f1-score": 0.825,
+          "support": 40.0
+        },
+        "card_payment_wrong_exchange_rate": {
+          "precision": 0.7254901960784313,
+          "recall": 0.925,
+          "f1-score": 0.8131868131868132,
+          "support": 40.0
+        },
+        "card_swallowed": {
+          "precision": 0.9444444444444444,
+          "recall": 0.85,
+          "f1-score": 0.8947368421052632,
+          "support": 40.0
+        },
+        "cash_withdrawal_charge": {
+          "precision": 0.9722222222222222,
+          "recall": 0.875,
+          "f1-score": 0.9210526315789473,
+          "support": 40.0
+        },
+        "cash_withdrawal_not_recognised": {
+          "precision": 0.7254901960784313,
+          "recall": 0.925,
+          "f1-score": 0.8131868131868132,
+          "support": 40.0
+        },
+        "change_pin": {
+          "precision": 0.8717948717948718,
+          "recall": 0.85,
+          "f1-score": 0.8607594936708861,
+          "support": 40.0
+        },
+        "compromised_card": {
+          "precision": 0.8333333333333334,
+          "recall": 0.75,
+          "f1-score": 0.7894736842105263,
+          "support": 40.0
+        },
+        "contactless_not_working": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1-score": 0.9230769230769231,
+          "support": 40.0
+        },
+        "country_support": {
+          "precision": 1.0,
+          "recall": 0.925,
+          "f1-score": 0.961038961038961,
+          "support": 40.0
+        },
+        "declined_card_payment": {
+          "precision": 0.72,
+          "recall": 0.9,
+          "f1-score": 0.8,
+          "support": 40.0
+        },
+        "declined_cash_withdrawal": {
+          "precision": 0.8333333333333334,
+          "recall": 0.875,
+          "f1-score": 0.8536585365853658,
+          "support": 40.0
+        },
+        "declined_transfer": {
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1-score": 0.7777777777777778,
+          "support": 40.0
+        },
+        "direct_debit_payment_not_recognised": {
+          "precision": 0.8461538461538461,
+          "recall": 0.825,
+          "f1-score": 0.8354430379746836,
+          "support": 40.0
+        },
+        "disposable_card_limits": {
+          "precision": 0.8421052631578947,
+          "recall": 0.8,
+          "f1-score": 0.8205128205128205,
+          "support": 40.0
+        },
+        "edit_personal_details": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1-score": 0.95,
+          "support": 40.0
+        },
+        "exchange_charge": {
+          "precision": 0.9210526315789473,
+          "recall": 0.875,
+          "f1-score": 0.8974358974358975,
+          "support": 40.0
+        },
+        "exchange_rate": {
+          "precision": 0.9210526315789473,
+          "recall": 0.875,
+          "f1-score": 0.8974358974358975,
+          "support": 40.0
+        },
+        "exchange_via_app": {
+          "precision": 0.8043478260869565,
+          "recall": 0.925,
+          "f1-score": 0.8604651162790697,
+          "support": 40.0
+        },
+        "extra_charge_on_statement": {
+          "precision": 0.8863636363636364,
+          "recall": 0.975,
+          "f1-score": 0.9285714285714286,
+          "support": 40.0
+        },
+        "failed_transfer": {
+          "precision": 0.8333333333333334,
+          "recall": 0.875,
+          "f1-score": 0.8536585365853658,
+          "support": 40.0
+        },
+        "fiat_currency_support": {
+          "precision": 1.0,
+          "recall": 0.65,
+          "f1-score": 0.7878787878787878,
+          "support": 40.0
+        },
+        "get_disposable_virtual_card": {
+          "precision": 0.7708333333333334,
+          "recall": 0.925,
+          "f1-score": 0.8409090909090909,
+          "support": 40.0
+        },
+        "get_physical_card": {
+          "precision": 0.9393939393939394,
+          "recall": 0.775,
+          "f1-score": 0.8493150684931506,
+          "support": 40.0
+        },
+        "getting_spare_card": {
+          "precision": 0.9166666666666666,
+          "recall": 0.825,
+          "f1-score": 0.868421052631579,
+          "support": 40.0
+        },
+        "getting_virtual_card": {
+          "precision": 0.8863636363636364,
+          "recall": 0.975,
+          "f1-score": 0.9285714285714286,
+          "support": 40.0
+        },
+        "lost_or_stolen_card": {
+          "precision": 0.8809523809523809,
+          "recall": 0.925,
+          "f1-score": 0.9024390243902439,
+          "support": 40.0
+        },
+        "lost_or_stolen_phone": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1-score": 0.9743589743589743,
+          "support": 40.0
+        },
+        "order_physical_card": {
+          "precision": 0.7857142857142857,
+          "recall": 0.825,
+          "f1-score": 0.8048780487804879,
+          "support": 40.0
+        },
+        "passcode_forgotten": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 40.0
+        },
+        "pending_card_payment": {
+          "precision": 0.8974358974358975,
+          "recall": 0.875,
+          "f1-score": 0.8860759493670886,
+          "support": 40.0
+        },
+        "pending_cash_withdrawal": {
+          "precision": 0.9743589743589743,
+          "recall": 0.95,
+          "f1-score": 0.9620253164556962,
+          "support": 40.0
+        },
+        "pending_top_up": {
+          "precision": 0.8648648648648649,
+          "recall": 0.8,
+          "f1-score": 0.8311688311688312,
+          "support": 40.0
+        },
+        "pending_transfer": {
+          "precision": 0.84375,
+          "recall": 0.675,
+          "f1-score": 0.75,
+          "support": 40.0
+        },
+        "pin_blocked": {
+          "precision": 0.7727272727272727,
+          "recall": 0.85,
+          "f1-score": 0.8095238095238095,
+          "support": 40.0
+        },
+        "receiving_money": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1-score": 0.95,
+          "support": 40.0
+        },
+        "request_refund": {
+          "precision": 0.8809523809523809,
+          "recall": 0.925,
+          "f1-score": 0.9024390243902439,
+          "support": 40.0
+        },
+        "reverted_card_payment?": {
+          "precision": 0.868421052631579,
+          "recall": 0.825,
+          "f1-score": 0.8461538461538461,
+          "support": 40.0
+        },
+        "supported_cards_and_currencies": {
+          "precision": 0.78,
+          "recall": 0.975,
+          "f1-score": 0.8666666666666667,
+          "support": 40.0
+        },
+        "terminate_account": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1-score": 0.975609756097561,
+          "support": 40.0
+        },
+        "top_up_by_bank_transfer_charge": {
+          "precision": 0.8947368421052632,
+          "recall": 0.85,
+          "f1-score": 0.8717948717948718,
+          "support": 40.0
+        },
+        "top_up_by_card_charge": {
+          "precision": 0.8666666666666667,
+          "recall": 0.975,
+          "f1-score": 0.9176470588235294,
+          "support": 40.0
+        },
+        "top_up_by_cash_or_cheque": {
+          "precision": 0.925,
+          "recall": 0.925,
+          "f1-score": 0.925,
+          "support": 40.0
+        },
+        "top_up_failed": {
+          "precision": 0.660377358490566,
+          "recall": 0.875,
+          "f1-score": 0.7526881720430108,
+          "support": 40.0
+        },
+        "top_up_limits": {
+          "precision": 0.9487179487179487,
+          "recall": 0.925,
+          "f1-score": 0.9367088607594937,
+          "support": 40.0
+        },
+        "top_up_reverted": {
+          "precision": 0.8461538461538461,
+          "recall": 0.825,
+          "f1-score": 0.8354430379746836,
+          "support": 40.0
+        },
+        "topping_up_by_card": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8,
+          "f1-score": 0.8421052631578947,
+          "support": 40.0
+        },
+        "transaction_charged_twice": {
+          "precision": 0.926829268292683,
+          "recall": 0.95,
+          "f1-score": 0.9382716049382716,
+          "support": 40.0
+        },
+        "transfer_fee_charged": {
+          "precision": 0.8536585365853658,
+          "recall": 0.875,
+          "f1-score": 0.8641975308641975,
+          "support": 40.0
+        },
+        "transfer_into_account": {
+          "precision": 1.0,
+          "recall": 0.725,
+          "f1-score": 0.8405797101449275,
+          "support": 40.0
+        },
+        "transfer_not_received_by_recipient": {
+          "precision": 0.7021276595744681,
+          "recall": 0.825,
+          "f1-score": 0.7586206896551724,
+          "support": 40.0
+        },
+        "transfer_timing": {
+          "precision": 0.782608695652174,
+          "recall": 0.9,
+          "f1-score": 0.8372093023255814,
+          "support": 40.0
+        },
+        "unable_to_verify_identity": {
+          "precision": 0.8648648648648649,
+          "recall": 0.8,
+          "f1-score": 0.8311688311688312,
+          "support": 40.0
+        },
+        "verify_my_identity": {
+          "precision": 0.8333333333333334,
+          "recall": 0.875,
+          "f1-score": 0.8536585365853658,
+          "support": 40.0
+        },
+        "verify_source_of_funds": {
+          "precision": 0.975,
+          "recall": 0.975,
+          "f1-score": 0.975,
+          "support": 40.0
+        },
+        "verify_top_up": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 40.0
+        },
+        "virtual_card_not_working": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1-score": 0.7692307692307693,
+          "support": 40.0
+        },
+        "visa_or_mastercard": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1-score": 0.9230769230769231,
+          "support": 40.0
+        },
+        "why_verify_identity": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1-score": 0.875,
+          "support": 40.0
+        },
+        "wrong_amount_of_cash_received": {
+          "precision": 0.972972972972973,
+          "recall": 0.9,
+          "f1-score": 0.935064935064935,
+          "support": 40.0
+        },
+        "wrong_exchange_rate_for_cash_withdrawal": {
+          "precision": 0.8372093023255814,
+          "recall": 0.9,
+          "f1-score": 0.8674698795180723,
+          "support": 40.0
+        }
+      },
+      "confusions": [
+        [
+          "fiat_currency_support",
+          "exchange_via_app",
+          8
+        ],
+        [
+          "virtual_card_not_working",
+          "get_disposable_virtual_card",
+          8
+        ],
+        [
+          "get_physical_card",
+          "pin_blocked",
+          5
+        ],
+        [
+          "card_acceptance",
+          "supported_cards_and_currencies",
+          4
+        ],
+        [
+          "card_payment_not_recognised",
+          "compromised_card",
+          4
+        ],
+        [
+          "get_physical_card",
+          "change_pin",
+          4
+        ],
+        [
+          "pending_transfer",
+          "transfer_not_received_by_recipient",
+          4
+        ],
+        [
+          "change_pin",
+          "pin_blocked",
+          4
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "transfer_timing",
+          4
+        ],
+        [
+          "card_arrival",
+          "card_delivery_estimate",
+          3
+        ],
+        [
+          "exchange_rate",
+          "card_payment_wrong_exchange_rate",
+          3
+        ],
+        [
+          "pending_top_up",
+          "top_up_failed",
+          3
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "pending_transfer",
+          3
+        ],
+        [
+          "card_acceptance",
+          "card_not_working",
+          3
+        ],
+        [
+          "top_up_reverted",
+          "top_up_failed",
+          3
+        ],
+        [
+          "why_verify_identity",
+          "verify_my_identity",
+          3
+        ],
+        [
+          "unable_to_verify_identity",
+          "why_verify_identity",
+          3
+        ],
+        [
+          "disposable_card_limits",
+          "get_disposable_virtual_card",
+          3
+        ],
+        [
+          "compromised_card",
+          "direct_debit_payment_not_recognised",
+          3
+        ],
+        [
+          "atm_support",
+          "declined_cash_withdrawal",
+          3
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "cash_withdrawal_not_recognised",
+          3
+        ],
+        [
+          "pending_transfer",
+          "balance_not_updated_after_bank_transfer",
+          3
+        ],
+        [
+          "pending_transfer",
+          "transfer_timing",
+          3
+        ],
+        [
+          "reverted_card_payment?",
+          "card_payment_not_recognised",
+          3
+        ],
+        [
+          "getting_spare_card",
+          "order_physical_card",
+          3
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "card_payment_wrong_exchange_rate",
+          3
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "transfer_not_received_by_recipient",
+          3
+        ],
+        [
+          "cash_withdrawal_charge",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          3
+        ],
+        [
+          "card_arrival",
+          "card_linking",
+          2
+        ],
+        [
+          "fiat_currency_support",
+          "exchange_charge",
+          2
+        ],
+        [
+          "card_delivery_estimate",
+          "card_arrival",
+          2
+        ],
+        [
+          "card_not_working",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "pin_blocked",
+          "card_not_working",
+          2
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "transfer_fee_charged",
+          2
+        ],
+        [
+          "top_up_limits",
+          "top_up_failed",
+          2
+        ],
+        [
+          "wrong_amount_of_cash_received",
+          "declined_cash_withdrawal",
+          2
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "transfer_timing",
+          2
+        ],
+        [
+          "transfer_not_received_by_recipient",
+          "failed_transfer",
+          2
+        ],
+        [
+          "card_acceptance",
+          "activate_my_card",
+          2
+        ],
+        [
+          "why_verify_identity",
+          "unable_to_verify_identity",
+          2
+        ],
+        [
+          "unable_to_verify_identity",
+          "card_payment_not_recognised",
+          2
+        ],
+        [
+          "unable_to_verify_identity",
+          "verify_my_identity",
+          2
+        ],
+        [
+          "topping_up_by_card",
+          "pending_top_up",
+          2
+        ],
+        [
+          "topping_up_by_card",
+          "top_up_failed",
+          2
+        ],
+        [
+          "disposable_card_limits",
+          "getting_spare_card",
+          2
+        ],
+        [
+          "disposable_card_limits",
+          "getting_virtual_card",
+          2
+        ],
+        [
+          "compromised_card",
+          "cash_withdrawal_not_recognised",
+          2
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "reverted_card_payment?",
+          2
+        ],
+        [
+          "declined_cash_withdrawal",
+          "cash_withdrawal_not_recognised",
+          2
+        ],
+        [
+          "pending_card_payment",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "declined_transfer",
+          "top_up_failed",
+          2
+        ],
+        [
+          "declined_transfer",
+          "transaction_charged_twice",
+          2
+        ],
+        [
+          "declined_transfer",
+          "cancel_transfer",
+          2
+        ],
+        [
+          "Refund_not_showing_up",
+          "request_refund",
+          2
+        ],
+        [
+          "pending_transfer",
+          "pending_card_payment",
+          2
+        ],
+        [
+          "transfer_timing",
+          "balance_not_updated_after_bank_transfer",
+          2
+        ],
+        [
+          "transfer_fee_charged",
+          "top_up_by_bank_transfer_charge",
+          2
+        ],
+        [
+          "transfer_into_account",
+          "transfer_not_received_by_recipient",
+          2
+        ],
+        [
+          "transfer_into_account",
+          "supported_cards_and_currencies",
+          2
+        ],
+        [
+          "transfer_into_account",
+          "declined_transfer",
+          2
+        ],
+        [
+          "getting_spare_card",
+          "disposable_card_limits",
+          2
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "cash_withdrawal_not_recognised",
+          2
+        ],
+        [
+          "virtual_card_not_working",
+          "card_not_working",
+          2
+        ],
+        [
+          "virtual_card_not_working",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "virtual_card_not_working",
+          "disposable_card_limits",
+          2
+        ],
+        [
+          "get_disposable_virtual_card",
+          "disposable_card_limits",
+          2
+        ],
+        [
+          "top_up_failed",
+          "top_up_reverted",
+          2
+        ],
+        [
+          "top_up_failed",
+          "declined_card_payment",
+          2
+        ],
+        [
+          "cash_withdrawal_not_recognised",
+          "compromised_card",
+          2
+        ],
+        [
+          "exchange_charge",
+          "exchange_rate",
+          2
+        ],
+        [
+          "card_about_to_expire",
+          "order_physical_card",
+          2
+        ],
+        [
+          "verify_my_identity",
+          "unable_to_verify_identity",
+          2
+        ],
+        [
+          "verify_my_identity",
+          "why_verify_identity",
+          2
+        ],
+        [
+          "exchange_rate",
+          "beneficiary_not_allowed",
+          1
+        ],
+        [
+          "exchange_rate",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "card_payment_wrong_exchange_rate",
+          "card_payment_fee_charged",
+          1
+        ],
+        [
+          "card_payment_wrong_exchange_rate",
+          "contactless_not_working",
+          1
+        ],
+        [
+          "card_payment_wrong_exchange_rate",
+          "exchange_rate",
+          1
+        ],
+        [
+          "extra_charge_on_statement",
+          "card_payment_fee_charged",
+          1
+        ],
+        [
+          "pending_cash_withdrawal",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "pending_cash_withdrawal",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "receiving_money",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "pending_card_payment",
+          1
+        ],
+        [
+          "fiat_currency_support",
+          "verify_my_identity",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "card_not_working",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "order_physical_card",
+          1
+        ],
+        [
+          "card_delivery_estimate",
+          "activate_my_card",
+          1
+        ],
+        [
+          "automatic_top_up",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "automatic_top_up",
+          "top_up_limits",
+          1
+        ],
+        [
+          "automatic_top_up",
+          "top_up_failed",
+          1
+        ],
+        [
+          "card_not_working",
+          "top_up_failed",
+          1
+        ],
+        [
+          "card_not_working",
+          "pin_blocked",
+          1
+        ],
+        [
+          "card_not_working",
+          "card_linking",
+          1
+        ],
+        [
+          "exchange_via_app",
+          "receiving_money",
+          1
+        ],
+        [
+          "exchange_via_app",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "exchange_via_app",
+          "card_linking",
+          1
+        ],
+        [
+          "lost_or_stolen_card",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "lost_or_stolen_card",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "lost_or_stolen_card",
+          "card_arrival",
+          1
+        ],
+        [
+          "age_limit",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "pin_blocked",
+          "get_physical_card",
+          1
+        ],
+        [
+          "pin_blocked",
+          "visa_or_mastercard",
+          1
+        ],
+        [
+          "pin_blocked",
+          "change_pin",
+          1
+        ],
+        [
+          "pin_blocked",
+          "card_acceptance",
+          1
+        ],
+        [
+          "contactless_not_working",
+          "card_not_working",
+          1
+        ],
+        [
+          "contactless_not_working",
+          "activate_my_card",
+          1
+        ],
+        [
+          "contactless_not_working",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "contactless_not_working",
+          "card_payment_not_recognised",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "terminate_account",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "exchange_charge",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "top_up_by_bank_transfer_charge",
+          "failed_transfer",
+          1
+        ],
+        [
+          "pending_top_up",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "pending_top_up",
+          "top_up_reverted",
+          1
+        ],
+        [
+          "pending_top_up",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "pending_top_up",
+          "pending_transfer",
+          1
+        ],
+        [
+          "pending_top_up",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "cancel_transfer",
+          "request_refund",
+          1
+        ],
+        [
+          "cancel_transfer",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "cancel_transfer",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "top_up_limits",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "wrong_amount_of_cash_received",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "wrong_amount_of_cash_received",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "card_payment_fee_charged",
+          "direct_debit_payment_not_recognised",
+          1
+        ],
+        [
+          "supported_cards_and_currencies",
+          "card_payment_not_recognised",
+          1
+        ],
+        [
+          "getting_virtual_card",
+          "order_physical_card",
+          1
+        ],
+        [
+          "card_acceptance",
+          "visa_or_mastercard",
+          1
+        ],
+        [
+          "card_acceptance",
+          "getting_spare_card",
+          1
+        ],
+        [
+          "card_acceptance",
+          "card_about_to_expire",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "pending_top_up",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "request_refund",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "automatic_top_up",
+          1
+        ],
+        [
+          "top_up_reverted",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          "top_up_by_cash_or_cheque",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "direct_debit_payment_not_recognised",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "request_refund",
+          1
+        ],
+        [
+          "card_payment_not_recognised",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "edit_personal_details",
+          "verify_source_of_funds",
+          1
+        ],
+        [
+          "edit_personal_details",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "unable_to_verify_identity",
+          "card_not_working",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "order_physical_card",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "visa_or_mastercard",
+          "card_acceptance",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "Refund_not_showing_up",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "top_up_limits",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "beneficiary_not_allowed",
+          1
+        ],
+        [
+          "topping_up_by_card",
+          "top_up_by_cash_or_cheque",
+          1
+        ],
+        [
+          "disposable_card_limits",
+          "card_not_working",
+          1
+        ],
+        [
+          "compromised_card",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "compromised_card",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "compromised_card",
+          "unable_to_verify_identity",
+          1
+        ],
+        [
+          "compromised_card",
+          "terminate_account",
+          1
+        ],
+        [
+          "compromised_card",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "atm_support",
+          "card_swallowed",
+          1
+        ],
+        [
+          "atm_support",
+          "card_acceptance",
+          1
+        ],
+        [
+          "atm_support",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "atm_support",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "direct_debit_payment_not_recognised",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "declined_cash_withdrawal",
+          "top_up_failed",
+          1
+        ],
+        [
+          "declined_cash_withdrawal",
+          "card_swallowed",
+          1
+        ],
+        [
+          "declined_cash_withdrawal",
+          "wrong_amount_of_cash_received",
+          1
+        ],
+        [
+          "pending_card_payment",
+          "pending_top_up",
+          1
+        ],
+        [
+          "pending_card_payment",
+          "card_not_working",
+          1
+        ],
+        [
+          "pending_card_payment",
+          "transaction_charged_twice",
+          1
+        ],
+        [
+          "lost_or_stolen_phone",
+          "verify_my_identity",
+          1
+        ],
+        [
+          "lost_or_stolen_phone",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "request_refund",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "request_refund",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "request_refund",
+          "Refund_not_showing_up",
+          1
+        ],
+        [
+          "declined_transfer",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "declined_transfer",
+          "failed_transfer",
+          1
+        ],
+        [
+          "declined_transfer",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "declined_transfer",
+          "declined_cash_withdrawal",
+          1
+        ],
+        [
+          "declined_transfer",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "declined_transfer",
+          "card_not_working",
+          1
+        ],
+        [
+          "Refund_not_showing_up",
+          "direct_debit_payment_not_recognised",
+          1
+        ],
+        [
+          "Refund_not_showing_up",
+          "reverted_card_payment?",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "declined_transfer",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "declined_cash_withdrawal",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "declined_card_payment",
+          "pending_card_payment",
+          1
+        ],
+        [
+          "pending_transfer",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "card_swallowed",
+          "card_linking",
+          1
+        ],
+        [
+          "card_swallowed",
+          "top_up_failed",
+          1
+        ],
+        [
+          "card_swallowed",
+          "pending_cash_withdrawal",
+          1
+        ],
+        [
+          "card_swallowed",
+          "activate_my_card",
+          1
+        ],
+        [
+          "card_swallowed",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "card_swallowed",
+          "cash_withdrawal_not_recognised",
+          1
+        ],
+        [
+          "transaction_charged_twice",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "transaction_charged_twice",
+          "transfer_not_received_by_recipient",
+          1
+        ],
+        [
+          "verify_source_of_funds",
+          "top_up_reverted",
+          1
+        ],
+        [
+          "transfer_timing",
+          "top_up_by_bank_transfer_charge",
+          1
+        ],
+        [
+          "transfer_timing",
+          "card_about_to_expire",
+          1
+        ],
+        [
+          "reverted_card_payment?",
+          "declined_card_payment",
+          1
+        ],
+        [
+          "reverted_card_payment?",
+          "card_not_working",
+          1
+        ],
+        [
+          "reverted_card_payment?",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "reverted_card_payment?",
+          "top_up_reverted",
+          1
+        ],
+        [
+          "change_pin",
+          "edit_personal_details",
+          1
+        ],
+        [
+          "change_pin",
+          "get_physical_card",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "failed_transfer",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "cancel_transfer",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "card_not_working",
+          1
+        ],
+        [
+          "beneficiary_not_allowed",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "transfer_fee_charged",
+          "card_payment_wrong_exchange_rate",
+          1
+        ],
+        [
+          "transfer_fee_charged",
+          "card_payment_fee_charged",
+          1
+        ],
+        [
+          "transfer_fee_charged",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "receiving_money",
+          "exchange_via_app",
+          1
+        ],
+        [
+          "receiving_money",
+          "balance_not_updated_after_cheque_or_cash_deposit",
+          1
+        ],
+        [
+          "failed_transfer",
+          "top_up_failed",
+          1
+        ],
+        [
+          "failed_transfer",
+          "balance_not_updated_after_bank_transfer",
+          1
+        ],
+        [
+          "failed_transfer",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "failed_transfer",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "failed_transfer",
+          "declined_transfer",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "top_up_reverted",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "transfer_timing",
+          1
+        ],
+        [
+          "transfer_into_account",
+          "failed_transfer",
+          1
+        ],
+        [
+          "getting_spare_card",
+          "card_acceptance",
+          1
+        ],
+        [
+          "getting_spare_card",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "top_up_by_cash_or_cheque",
+          "topping_up_by_card",
+          1
+        ],
+        [
+          "order_physical_card",
+          "supported_cards_and_currencies",
+          1
+        ],
+        [
+          "order_physical_card",
+          "card_not_working",
+          1
+        ],
+        [
+          "order_physical_card",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "order_physical_card",
+          "getting_virtual_card",
+          1
+        ],
+        [
+          "order_physical_card",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "order_physical_card",
+          "card_acceptance",
+          1
+        ],
+        [
+          "order_physical_card",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "virtual_card_not_working",
+          "getting_virtual_card",
+          1
+        ],
+        [
+          "wrong_exchange_rate_for_cash_withdrawal",
+          "cash_withdrawal_charge",
+          1
+        ],
+        [
+          "get_disposable_virtual_card",
+          "getting_virtual_card",
+          1
+        ],
+        [
+          "top_up_failed",
+          "pending_top_up",
+          1
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "failed_transfer",
+          1
+        ],
+        [
+          "balance_not_updated_after_bank_transfer",
+          "pending_transfer",
+          1
+        ],
+        [
+          "cash_withdrawal_not_recognised",
+          "extra_charge_on_statement",
+          1
+        ],
+        [
+          "exchange_charge",
+          "top_up_by_card_charge",
+          1
+        ],
+        [
+          "exchange_charge",
+          "top_up_by_bank_transfer_charge",
+          1
+        ],
+        [
+          "exchange_charge",
+          "wrong_exchange_rate_for_cash_withdrawal",
+          1
+        ],
+        [
+          "top_up_by_card_charge",
+          "top_up_failed",
+          1
+        ],
+        [
+          "activate_my_card",
+          "card_arrival",
+          1
+        ],
+        [
+          "activate_my_card",
+          "lost_or_stolen_card",
+          1
+        ],
+        [
+          "cash_withdrawal_charge",
+          "transfer_fee_charged",
+          1
+        ],
+        [
+          "cash_withdrawal_charge",
+          "card_payment_fee_charged",
+          1
+        ],
+        [
+          "card_about_to_expire",
+          "card_delivery_estimate",
+          1
+        ],
+        [
+          "verify_my_identity",
+          "edit_personal_details",
+          1
+        ],
+        [
+          "country_support",
+          "contactless_not_working",
+          1
+        ],
+        [
+          "country_support",
+          "order_physical_card",
+          1
+        ],
+        [
+          "country_support",
+          "top_up_by_cash_or_cheque",
+          1
+        ]
+      ]
+    }
+  }
+}
